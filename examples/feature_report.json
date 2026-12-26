@@ -1,0 +1,352 @@
+{
+  "dataset_label": "Synthetic Reach-Every-Reader Benchmark (90 train / 30 test, 720 WAV clips)",
+  "validation_protocol": {
+    "splitter": "StrictGroupKFold (speaker/student-level, zero overlap)",
+    "n_students": 90,
+    "n_splits": 5,
+    "tree_engine": "pure_python_gbt",
+    "privacy_mode": "100% local audio processing (no external API uploads)"
+  },
+  "ablation_summary": {
+    "baseline_tabular": {
+      "metrics": {
+        "r2": 0.388313,
+        "rmse": 11.455283,
+        "mae": 9.118261,
+        "pearson_r": 0.62901,
+        "spearman_r": 0.607507
+      },
+      "fold_r2": [
+        0.464592,
+        0.439536,
+        0.519172,
+        0.424082,
+        0.032563
+      ],
+      "blend_weights": {
+        "ridge": 1.0,
+        "gbt": 0.0
+      },
+      "n_features": 11
+    },
+    "audio_only": {
+      "metrics": {
+        "r2": 0.555921,
+        "rmse": 9.760483,
+        "mae": 7.378923,
+        "pearson_r": 0.745674,
+        "spearman_r": 0.75811
+      },
+      "fold_r2": [
+        0.449156,
+        0.483287,
+        0.495411,
+        0.755937,
+        0.670762
+      ],
+      "blend_weights": {
+        "ridge": 0.45,
+        "gbt": 0.55
+      },
+      "n_features": 101
+    },
+    "full_multimodal": {
+      "metrics": {
+        "r2": 0.836559,
+        "rmse": 5.921368,
+        "mae": 4.69568,
+        "pearson_r": 0.914663,
+        "spearman_r": 0.922953
+      },
+      "fold_r2": [
+        0.886464,
+        0.856451,
+        0.84134,
+        0.812259,
+        0.75303
+      ],
+      "blend_weights": {
+        "ridge": 0.8,
+        "gbt": 0.2
+      },
+      "n_features": 116
+    },
+    "delta_r2_over_baseline": 0.448246,
+    "delta_rmse_over_baseline": 5.533915
+  },
+  "feature_family_contributions": [
+    {
+      "family": "Onset Latency & Hesitation Pauses",
+      "feature_count": 42,
+      "total_positive_r2_drop": 0.173682,
+      "max_single_feature_r2_drop": 0.050166
+    },
+    {
+      "family": "Multimodal Fluency Interactions",
+      "feature_count": 8,
+      "total_positive_r2_drop": 0.092436,
+      "max_single_feature_r2_drop": 0.026433
+    },
+    {
+      "family": "Speech Rate & Prosodic Rhythm",
+      "feature_count": 24,
+      "total_positive_r2_drop": 0.027095,
+      "max_single_feature_r2_drop": 0.006236
+    },
+    {
+      "family": "Traditional Screening Baseline",
+      "feature_count": 5,
+      "total_positive_r2_drop": 0.017035,
+      "max_single_feature_r2_drop": 0.012589
+    },
+    {
+      "family": "Spectral Articulation & Voice Quality",
+      "feature_count": 19,
+      "total_positive_r2_drop": 0.008541,
+      "max_single_feature_r2_drop": 0.003262
+    },
+    {
+      "family": "Pitch (F0) Stability & Voicing",
+      "feature_count": 14,
+      "total_positive_r2_drop": 0.005884,
+      "max_single_feature_r2_drop": 0.001509
+    },
+    {
+      "family": "Other Engineered Features",
+      "feature_count": 4,
+      "total_positive_r2_drop": 0.000817,
+      "max_single_feature_r2_drop": 0.000812
+    }
+  ],
+  "top_permutation_importance": [
+    {
+      "feature": "inter_theta_minus_hesitation",
+      "mean_r2_drop": 0.050166,
+      "std_r2_drop": 0.059939
+    },
+    {
+      "feature": "inter_correctness_x_fluency",
+      "mean_r2_drop": 0.026433,
+      "std_r2_drop": 0.019463
+    },
+    {
+      "feature": "inter_theta_per_age",
+      "mean_r2_drop": 0.021332,
+      "std_r2_drop": 0.020425
+    },
+    {
+      "feature": "task_deletion_onset_latency_sec_mean",
+      "mean_r2_drop": 0.018161,
+      "std_r2_drop": 0.016389
+    },
+    {
+      "feature": "cohort_z_irt_theta",
+      "mean_r2_drop": 0.018013,
+      "std_r2_drop": 0.035763
+    },
+    {
+      "feature": "task_sentence_repetition_fluency_hesitation_index_mean",
+      "mean_r2_drop": 0.017507,
+      "std_r2_drop": 0.023314
+    },
+    {
+      "feature": "task_blending_onset_latency_sec_mean",
+      "mean_r2_drop": 0.013722,
+      "std_r2_drop": 0.010755
+    },
+    {
+      "feature": "irt_theta",
+      "mean_r2_drop": 0.012589,
+      "std_r2_drop": 0.02023
+    },
+    {
+      "feature": "task_sentence_repetition_onset_latency_sec_mean",
+      "mean_r2_drop": 0.011387,
+      "std_r2_drop": 0.009924
+    },
+    {
+      "feature": "ac_onset_latency_sec_mean",
+      "mean_r2_drop": 0.010646,
+      "std_r2_drop": 0.016127
+    },
+    {
+      "feature": "inter_composite_fluency_score",
+      "mean_r2_drop": 0.007978,
+      "std_r2_drop": 0.007922
+    },
+    {
+      "feature": "inter_correct_automaticity",
+      "mean_r2_drop": 0.007535,
+      "std_r2_drop": 0.007789
+    },
+    {
+      "feature": "ac_pause_duration_max_mean",
+      "mean_r2_drop": 0.007421,
+      "std_r2_drop": 0.004679
+    },
+    {
+      "feature": "ac_pause_duration_max_max",
+      "mean_r2_drop": 0.006951,
+      "std_r2_drop": 0.010925
+    },
+    {
+      "feature": "inter_fluency_per_age",
+      "mean_r2_drop": 0.006411,
+      "std_r2_drop": 0.006965
+    }
+  ],
+  "top_baseline_residual_correlations": [
+    {
+      "feature": "cohort_z_ac_onset_latency_sec_mean",
+      "pearson_r_with_baseline_residual": -0.868117,
+      "spearman_r_with_baseline_residual": -0.866606,
+      "abs_pearson_r": 0.868117
+    },
+    {
+      "feature": "ac_pause_duration_max_max",
+      "pearson_r_with_baseline_residual": -0.840279,
+      "spearman_r_with_baseline_residual": -0.821956,
+      "abs_pearson_r": 0.840279
+    },
+    {
+      "feature": "ac_onset_latency_sec_mean",
+      "pearson_r_with_baseline_residual": -0.83895,
+      "spearman_r_with_baseline_residual": -0.827056,
+      "abs_pearson_r": 0.83895
+    },
+    {
+      "feature": "ac_onset_latency_sec_min",
+      "pearson_r_with_baseline_residual": -0.83045,
+      "spearman_r_with_baseline_residual": -0.826994,
+      "abs_pearson_r": 0.83045
+    },
+    {
+      "feature": "task_sentence_repetition_onset_latency_sec_mean",
+      "pearson_r_with_baseline_residual": -0.830136,
+      "spearman_r_with_baseline_residual": -0.821948,
+      "abs_pearson_r": 0.830136
+    },
+    {
+      "feature": "task_deletion_onset_latency_sec_mean",
+      "pearson_r_with_baseline_residual": -0.820665,
+      "spearman_r_with_baseline_residual": -0.800102,
+      "abs_pearson_r": 0.820665
+    },
+    {
+      "feature": "task_blending_onset_latency_sec_mean",
+      "pearson_r_with_baseline_residual": -0.819185,
+      "spearman_r_with_baseline_residual": -0.81695,
+      "abs_pearson_r": 0.819185
+    },
+    {
+      "feature": "ac_fluency_hesitation_index_max",
+      "pearson_r_with_baseline_residual": -0.81883,
+      "spearman_r_with_baseline_residual": -0.802675,
+      "abs_pearson_r": 0.81883
+    },
+    {
+      "feature": "ac_correct_onset_latency_sec_mean",
+      "pearson_r_with_baseline_residual": -0.816658,
+      "spearman_r_with_baseline_residual": -0.796643,
+      "abs_pearson_r": 0.816658
+    },
+    {
+      "feature": "inter_automaticity_index",
+      "pearson_r_with_baseline_residual": 0.812913,
+      "spearman_r_with_baseline_residual": 0.813376,
+      "abs_pearson_r": 0.812913
+    },
+    {
+      "feature": "cohort_z_ac_fluency_hesitation_index_mean",
+      "pearson_r_with_baseline_residual": -0.812881,
+      "spearman_r_with_baseline_residual": -0.811664,
+      "abs_pearson_r": 0.812881
+    },
+    {
+      "feature": "ac_onset_latency_sec_max",
+      "pearson_r_with_baseline_residual": -0.809946,
+      "spearman_r_with_baseline_residual": -0.799608,
+      "abs_pearson_r": 0.809946
+    },
+    {
+      "feature": "ac_fluency_hesitation_index_mean",
+      "pearson_r_with_baseline_residual": -0.793111,
+      "spearman_r_with_baseline_residual": -0.783743,
+      "abs_pearson_r": 0.793111
+    },
+    {
+      "feature": "ac_syllable_rate_per_sec_mean",
+      "pearson_r_with_baseline_residual": 0.782983,
+      "spearman_r_with_baseline_residual": 0.776647,
+      "abs_pearson_r": 0.782983
+    },
+    {
+      "feature": "ac_correct_fluency_hesitation_index_mean",
+      "pearson_r_with_baseline_residual": -0.767685,
+      "spearman_r_with_baseline_residual": -0.771773,
+      "abs_pearson_r": 0.767685
+    }
+  ],
+  "top_model_gain_importance": [
+    {
+      "feature": "inter_theta_minus_hesitation",
+      "normalized_importance": 0.09878
+    },
+    {
+      "feature": "ac_onset_latency_sec_mean",
+      "normalized_importance": 0.061128
+    },
+    {
+      "feature": "task_deletion_onset_latency_sec_mean",
+      "normalized_importance": 0.056791
+    },
+    {
+      "feature": "task_blending_onset_latency_sec_mean",
+      "normalized_importance": 0.045731
+    },
+    {
+      "feature": "task_sentence_repetition_fluency_hesitation_index_mean",
+      "normalized_importance": 0.042871
+    },
+    {
+      "feature": "inter_correctness_x_fluency",
+      "normalized_importance": 0.041812
+    },
+    {
+      "feature": "cohort_z_irt_theta",
+      "normalized_importance": 0.04013
+    },
+    {
+      "feature": "inter_theta_per_age",
+      "normalized_importance": 0.036462
+    },
+    {
+      "feature": "ac_pause_duration_max_mean",
+      "normalized_importance": 0.025845
+    },
+    {
+      "feature": "inter_composite_fluency_score",
+      "normalized_importance": 0.024245
+    },
+    {
+      "feature": "irt_theta",
+      "normalized_importance": 0.021465
+    },
+    {
+      "feature": "inter_correct_automaticity",
+      "normalized_importance": 0.020918
+    },
+    {
+      "feature": "inter_theta_x_correct",
+      "normalized_importance": 0.020337
+    },
+    {
+      "feature": "ac_onset_latency_sec_max",
+      "normalized_importance": 0.020204
+    },
+    {
+      "feature": "task_sentence_repetition_onset_latency_sec_mean",
+      "normalized_importance": 0.015862
+    }
+  ]
+}
